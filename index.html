@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دليل الدوال">
+<meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a1b" media="(prefers-color-scheme: dark)">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>دليل تمرين الدوال</title>
+<style>
+/* Layout: school-notebook sheet, one reading column, question cards in exam order */
+:root{--bg:#eef3f9;--card:#ffffff;--ink:#162440;--mute:#52607a;--line:#cfdae8;--blue:#1d5bbf;--red:#b8322a;--green:#157352;--amber:#8a5a00;--soft:#e8f0fc;--warn:#fdeeec;--mark:#fff0b3;
+--body:-apple-system,"Segoe UI",Tahoma,sans-serif;--math:"Cambria Math","STIX Two Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1b;--card:#172526;--ink:#e8f0ea;--mute:#a3b6b0;--line:#2e4445;--blue:#7fb4ff;--red:#ff8f83;--green:#6fd3a6;--amber:#f0c468;--soft:#1d3238;--warn:#35211f;--mark:#5a4a0c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1b;--card:#172526;--ink:#e8f0ea;--mute:#a3b6b0;--line:#2e4445;--blue:#7fb4ff;--red:#ff8f83;--green:#6fd3a6;--amber:#f0c468;--soft:#1d3238;--warn:#35211f;--mark:#5a4a0c;color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.9 var(--body);direction:rtl;text-align:right}
+.wrap{max-width:46rem;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--card) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px;border:1px solid var(--line);border-radius:6px;padding:20px 18px;border-top:5px solid var(--blue)}
+h1{font-size:1.9rem;font-weight:800;margin:0;line-height:1.5;color:var(--blue)}
+header p{margin:4px 0}
+.ex{background:var(--card);border:1px dashed var(--blue);border-radius:6px;padding:10px 14px;margin-top:12px}
+nav{margin:18px 0;display:grid;gap:8px}
+nav div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav b{min-width:6.5rem}
+nav a{color:var(--blue);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 12px;text-decoration:none;font-size:.9rem}
+button{font:600 .9rem var(--body);background:var(--card);color:var(--blue);border:1px solid var(--blue);border-radius:6px;padding:4px 14px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--blue);color:var(--card)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h2{font-size:1.35rem;margin:36px 0 4px;border-bottom:3px double var(--red);padding-bottom:4px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px;scroll-margin-top:12px;min-width:0}
+h3{display:flex;gap:10px;align-items:center;margin:0 0 8px;font-size:1.15rem;line-height:1.6}
+.num{flex:none;width:2rem;height:2rem;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:.95rem}
+h4{margin:14px 0 4px;font-size:1rem;color:var(--green)}
+p{margin:8px 0}
+ol,ul{padding-inline-start:1.4rem;margin:6px 0}
+.ask{color:var(--mute)}
+.idea{background:var(--soft);border-radius:6px;padding:2px 14px 4px;margin-top:10px}
+.idea h4{margin-top:8px;color:var(--blue)}
+.sol{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+summary{cursor:pointer;font-weight:800;color:var(--blue)}
+.warn{background:var(--warn);border-radius:6px;padding:8px 14px;margin:14px 0 0}
+.warn b{color:var(--red)}
+.m{direction:ltr;text-align:left;font:1.08rem/2.1 var(--math);overflow-x:auto;padding:4px 10px;border-left:2px solid var(--line);margin:8px 0}
+.m p{margin:4px 0;white-space:nowrap;width:max-content}
+.im{font-family:var(--math);unicode-bidi:isolate;white-space:nowrap;font-size:1.05em}
+var{font-style:italic}
+sup,sub{line-height:0}
+mark{background:var(--mark);color:inherit;padding:2px 8px;border-radius:4px;display:inline-block}
+.why{color:var(--mute);font-size:.9rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin-right:5px}
+.lim small{font-size:.72em}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%}
+.vt{direction:ltr;font-family:var(--math)}
+.vt th,.vt td{text-align:center;padding:4px 6px;white-space:nowrap}
+.vt tr{border:1px solid var(--ink)}
+.vt th{border-right:1px solid var(--ink);width:5rem;background:var(--soft)}
+.vt .vr{height:6rem}
+.vt .top{vertical-align:top}.vt .bot{vertical-align:bottom}
+.vt .ar{font-size:2.4rem;color:var(--blue);vertical-align:middle}
+.vt .sg{font-size:1.3rem;font-weight:700;color:var(--red)}
+.dt th,.dt td{border:1px solid var(--line);padding:4px 10px;text-align:center}
+.dt th{background:var(--soft)}
+figure{margin:12px auto;max-width:345px}
+svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line)}
+svg text{fill:var(--mute);font:11px var(--math)}
+svg .lb{fill:var(--ink);font-size:14px;font-weight:700}
+.gr{stroke:var(--line);stroke-width:1}
+.ax{stroke:var(--ink);stroke-width:1.5}
+.cf{fill:none;stroke:var(--blue);stroke-width:3}
+.dl{stroke:var(--red);stroke-width:1.8}
+.t0{stroke:var(--green);stroke-width:1.8;stroke-dasharray:7 4}
+.t1{stroke:var(--amber);stroke-width:1.8;stroke-dasharray:3 3}
+.mline{stroke:var(--green);stroke-width:2.5}
+.gd{stroke:var(--ink);stroke-dasharray:4 3}
+.area{fill:var(--blue);fill-opacity:.25}
+.dot{fill:var(--ink)}
+svg .c-cf{fill:var(--blue)}svg .c-dl{fill:var(--red)}svg .c-t0{fill:var(--green)}svg .c-t1{fill:var(--amber)}
+figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;direction:ltr;font-weight:600;font-size:.85rem}
+.k.c-cf{color:var(--blue)}.k.c-dl{color:var(--red)}.k.c-t0{color:var(--green)}.k.c-t1{color:var(--amber)}
+.modes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.lab input{width:100%}
+#res{text-align:center;font-weight:800;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>دليل تمرين الدوال</h1>
+<p>السنة الثالثة ثانوي · شعبة علوم تجريبية</p>
+<p>طريقة حل كل سؤال، مطبقة على مثال محلول كامل.</p>
+<p id="offline" class="why" role="status">جارٍ تجهيز العمل دون إنترنت…</p>
+<div class="ex"><b>المثال المعتمد</b> (للتدريب، وليس موضوعا رسميا)
+<div class="m" dir="ltr"><p>g(<var>x</var>) = e<sup><var>x</var></sup> + <var>x</var> + 1</p><p>f(<var>x</var>) = <var>x</var> − (<var>x</var> + 2)e<sup>−<var>x</var></sup></p></div>
+<bdi dir="ltr">(Cf)</bdi> هو التمثيل البياني للدالة <bdi dir="ltr">f</bdi> في معلم متعامد ومتجانس.</div>
+</header>
+<nav aria-label="فهرس الأسئلة">
+<div><b>الدالة g</b><a href="#g1">التغيرات</a><a href="#g2">العدد α</a><a href="#g3">الإشارة</a></div>
+<div><b>الدالة f</b><a href="#f1">التغيرات</a><a href="#f2">المقارب المائل</a><a href="#f3">المماس</a><a href="#f4">الشفعية</a><a href="#f5">f(α)</a><a href="#f6">الرسم</a></div>
+<div><b>الجزء الثالث</b><a href="#i1">التكامل</a><a href="#i2">المناقشة</a></div>
+</nav>
+<button type="button" id="train" aria-pressed="false">وضع التدرب: أخفِ الحلول</button>
+<h2>1) الدالة المساعدة g</h2>
+<article class="q" id="g1">
+<h3><span class="num">1</span>دراسة تغيرات g</h3>
+<p class="ask"><b>السؤال:</b> ادرس تغيرات الدالة <bdi dir="ltr" class="im">g</bdi> المعرفة على <bdi dir="ltr" class="im">ℝ</bdi> بـ <bdi dir="ltr" class="im">g(<var>x</var>) = e<sup><var>x</var></sup> + <var>x</var> + 1</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>دراسة التغيرات تعني: أين تصعد الدالة وأين تنزل؟ الجواب تعطيه إشارة المشتقة.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>احسب النهايتين عند طرفي مجال التعريف.</li><li>احسب المشتقة.</li><li>حدد إشارة المشتقة واستنتج اتجاه التغير.</li><li>لخص كل شيء في جدول التغيرات.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><p><b>النهايات:</b></p><div class="m" dir="ltr"><p><span class="lim"><span>lim</span><small><var>x</var>→−∞</small></span> g(<var>x</var>) = −∞ &nbsp; <span class="why">(<span class="lim"><span>lim</span><small><var>x</var>→−∞</small></span> e<sup><var>x</var></sup> = 0)</span></p><p><span class="lim"><span>lim</span><small><var>x</var>→+∞</small></span> g(<var>x</var>) = +∞</p></div><p><b>المشتقة:</b> الدالة <bdi dir="ltr" class="im">g</bdi> قابلة للاشتقاق على <bdi dir="ltr" class="im">ℝ</bdi> ولدينا:</p><div class="m" dir="ltr"><p>g′(<var>x</var>) = e<sup><var>x</var></sup> + 1</p></div><p>بما أن <bdi dir="ltr" class="im">e<sup><var>x</var></sup> &gt; 0</bdi> فإن <bdi dir="ltr" class="im">g′(<var>x</var>) &gt; 0</bdi>، ومنه <bdi dir="ltr" class="im">g</bdi> <b>متزايدة تماما</b> على <bdi dir="ltr" class="im">ℝ</bdi>.</p><div class="scroll"><table class="vt" dir="ltr"><tr><th><var>x</var></th><td>−∞</td><td></td><td>+∞</td></tr><tr><th>g′(x)</th><td></td><td class="sg">+</td><td></td></tr><tr class="vr"><th>g(x)</th><td class="bot">−∞</td><td class="ar">↗</td><td class="top">+∞</td></tr></table></div></div></details>
+<p class="warn"><b>انتبه:</b> لا تكتب الجدول قبل حساب النهايتين، فالمصحح ينقّط كل نهاية.</p>
+</article><article class="q" id="g2">
+<h3><span class="num">2</span>بين أن g تنعدم عند α</h3>
+<p class="ask"><b>السؤال:</b> بين أن المعادلة <bdi dir="ltr" class="im">g(<var>x</var>) = 0</bdi> تقبل حلا وحيدا <bdi dir="ltr" class="im"><var>α</var></bdi> حيث <bdi dir="ltr" class="im">−1.28 &lt; α &lt; −1.27</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>إذا كانت دالة متصلة (دون انقطاع) تمر من قيمة سالبة إلى قيمة موجبة، فلا بد أن تقطع الصفر. وإذا كانت متزايدة تماما فإنها تقطعه مرة واحدة فقط.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>اذكر أن الدالة <b>مستمرة</b> على المجال.</li><li>اذكر أنها <b>رتيبة تماما</b> على المجال.</li><li>احسب صورتي طرفي المجال وبين أن جداءهما سالب.</li><li>استنتج حسب <b>مبرهنة القيم المتوسطة</b>.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><p>الدالة <bdi dir="ltr" class="im">g</bdi> مستمرة ومتزايدة تماما على المجال <bdi dir="ltr" class="im">[−1.28 ; −1.27]</bdi> ولدينا:</p><div class="m" dir="ltr"><p>g(−1.28) ≈ -0.0020 &lt; 0</p><p>g(−1.27) ≈ +0.0108 &gt; 0</p></div><p>أي <bdi dir="ltr" class="im">g(−1.28) × g(−1.27) &lt; 0</bdi>، ومنه حسب مبرهنة القيم المتوسطة المعادلة <bdi dir="ltr" class="im">g(<var>x</var>) = 0</bdi> تقبل <b>حلا وحيدا</b> <bdi dir="ltr" class="im"><var>α</var></bdi> حيث <bdi dir="ltr" class="im">−1.28 &lt; α &lt; −1.27</bdi>.</p></div></details>
+<p class="warn"><b>انتبه:</b> الشروط الثلاثة (الاستمرار، الرتابة، تغير الإشارة) يجب أن تُكتب كلها. واحسب بالآلة الحاسبة بدقة.</p>
+</article><article class="q" id="g3">
+<h3><span class="num">3</span>استنتج إشارة g</h3>
+<p class="ask"><b>السؤال:</b> استنتج حسب قيم <bdi dir="ltr" class="im"><var>x</var></bdi> إشارة <bdi dir="ltr" class="im">g(<var>x</var>)</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>الدالة متزايدة وتساوي صفرا عند <bdi dir="ltr" class="im"><var>α</var></bdi>. إذن قبل <bdi dir="ltr" class="im"><var>α</var></bdi> تكون تحت الصفر، وبعدها فوق الصفر.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>استعن بجدول التغيرات.</li><li>ضع α في الجدول مع القيمة 0.</li><li>اكتب الإشارة في جدول.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><div class="scroll"><table class="vt" dir="ltr"><tr><th><var>x</var></th><td>−∞</td><td></td><td><var>α</var></td><td></td><td>+∞</td></tr><tr><th>g(x)</th><td></td><td class="sg">−</td><td>0</td><td class="sg">+</td><td></td></tr></table></div><p><bdi dir="ltr" class="im">g(<var>x</var>) &lt; 0</bdi> إذا كان <bdi dir="ltr" class="im"><var>x</var> ∈ ]−∞ ; α[</bdi>، و <bdi dir="ltr" class="im">g(α) = 0</bdi>، و <bdi dir="ltr" class="im">g(<var>x</var>) &gt; 0</bdi> إذا كان <bdi dir="ltr" class="im"><var>x</var> ∈ ]α ; +∞[</bdi>.</p></div></details>
+<p class="warn"><b>انتبه:</b> كلمة «استنتج» تعني: استعمل ما سبق ولا تبدأ دراسة جديدة.</p>
+</article>
+<h2>2) الدالة الرئيسية f</h2>
+<article class="q" id="f1">
+<h3><span class="num">1</span>تغيرات f وجدول التغيرات</h3>
+<p class="ask"><b>السؤال:</b> <bdi dir="ltr" class="im">f(<var>x</var>) = <var>x</var> − (<var>x</var> + 2)e<sup>−<var>x</var></sup></bdi> على <bdi dir="ltr" class="im">ℝ</bdi>. احسب النهايتين، ثم بين أن <bdi dir="ltr" class="im">f′(<var>x</var>) = e<sup>−<var>x</var></sup> g(<var>x</var>)</bdi> وشكّل جدول التغيرات.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>هنا تظهر فائدة الدالة المساعدة: إشارة المشتقة f′ هي نفسها إشارة g التي درسناها.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>احسب النهايتين، وإذا وجدت حالة عدم تعيين فأخرج عاملا مشتركا.</li><li>اشتق باستعمال قاعدة الجداء.</li><li>أظهر g(x) في عبارة المشتقة.</li><li>استنتج الإشارة من g ثم أنشئ الجدول.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><p><b>عند +∞:</b></p><div class="m" dir="ltr"><p>f(<var>x</var>) = <var>x</var> − <var>x</var>e<sup>−<var>x</var></sup> − 2e<sup>−<var>x</var></sup></p><p><span class="lim"><span>lim</span><small><var>x</var>→+∞</small></span> <var>x</var>e<sup>−<var>x</var></sup> = 0 &nbsp;,&nbsp; <span class="lim"><span>lim</span><small><var>x</var>→+∞</small></span> e<sup>−<var>x</var></sup> = 0</p><p>⇒ <span class="lim"><span>lim</span><small><var>x</var>→+∞</small></span> f(<var>x</var>) = +∞</p></div><p><b>عند −∞:</b> لدينا حالة عدم تعيين <bdi dir="ltr" class="im">(−∞ + ∞)</bdi>، نخرج <bdi dir="ltr" class="im">e<sup>−<var>x</var></sup></bdi> عاملا مشتركا:</p><div class="m" dir="ltr"><p>f(<var>x</var>) = e<sup>−<var>x</var></sup>(<var>x</var>e<sup><var>x</var></sup> − <var>x</var> − 2)</p><p><span class="lim"><span>lim</span><small><var>x</var>→−∞</small></span> <var>x</var>e<sup><var>x</var></sup> = 0 &nbsp;,&nbsp; <span class="lim"><span>lim</span><small><var>x</var>→−∞</small></span> (−<var>x</var> − 2) = +∞</p><p>⇒ <span class="lim"><span>lim</span><small><var>x</var>→−∞</small></span> f(<var>x</var>) = +∞</p></div><p><b>المشتقة:</b></p><div class="m" dir="ltr"><p>f′(<var>x</var>) = 1 − [1×e<sup>−<var>x</var></sup> + (<var>x</var> + 2)(−e<sup>−<var>x</var></sup>)]</p><p>f′(<var>x</var>) = 1 + (<var>x</var> + 1)e<sup>−<var>x</var></sup></p><p>f′(<var>x</var>) = e<sup>−<var>x</var></sup>(e<sup><var>x</var></sup> + <var>x</var> + 1)</p><p><mark>f′(<var>x</var>) = e<sup>−<var>x</var></sup> g(<var>x</var>)</mark></p></div><p>بما أن <bdi dir="ltr" class="im">e<sup>−<var>x</var></sup> &gt; 0</bdi> فإن إشارة <bdi dir="ltr" class="im">f′(<var>x</var>)</bdi> من إشارة <bdi dir="ltr" class="im">g(<var>x</var>)</bdi>. إذن <bdi dir="ltr" class="im">f</bdi> متناقصة تماما على <bdi dir="ltr" class="im">]−∞ ; α]</bdi> ومتزايدة تماما على <bdi dir="ltr" class="im">[α ; +∞[</bdi>.</p><div class="scroll"><table class="vt" dir="ltr"><tr><th><var>x</var></th><td>−∞</td><td></td><td><var>α</var></td><td></td><td>+∞</td></tr><tr><th>f′(x)</th><td></td><td class="sg">−</td><td>0</td><td class="sg">+</td><td></td></tr><tr class="vr"><th>f(x)</th><td class="top">+∞</td><td class="ar">↘</td><td class="bot">f(α)</td><td class="ar">↗</td><td class="top">+∞</td></tr></table></div></div></details>
+<p class="warn"><b>انتبه:</b> مشتقة <bdi dir="ltr" class="im">e<sup>−<var>x</var></sup></bdi> هي <bdi dir="ltr" class="im">−e<sup>−<var>x</var></sup></bdi>. نسيان إشارة السالب هو أكثر خطأ متكرر.</p>
+</article><article class="q" id="f2">
+<h3><span class="num">2</span>المستقيم المقارب المائل والوضع النسبي</h3>
+<p class="ask"><b>السؤال:</b> بين أن المستقيم <bdi dir="ltr" class="im">(Δ): y = <var>x</var></bdi> مقارب مائل للمنحنى <bdi dir="ltr" class="im">(Cf)</bdi> عند <bdi dir="ltr" class="im">+∞</bdi>، ثم ادرس وضعية <bdi dir="ltr" class="im">(Cf)</bdi> بالنسبة إلى <bdi dir="ltr" class="im">(Δ)</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>المقارب المائل مستقيم يقترب منه المنحنى أكثر فأكثر دون أن نرى فرقا بينهما في البعيد. لذلك ندرس الفرق f(x) − y: نهايته للمقارب، وإشارته للوضعية.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>احسب الفرق <bdi dir="ltr" class="im">f(x) − (ax + b)</bdi>.</li><li>بين أن نهايته تساوي 0.</li><li>ادرس إشارة الفرق: موجب يعني المنحنى فوق المستقيم، وسالب يعني تحته.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><div class="m" dir="ltr"><p>f(<var>x</var>) − <var>x</var> = −(<var>x</var> + 2)e<sup>−<var>x</var></sup></p><p><span class="lim"><span>lim</span><small><var>x</var>→+∞</small></span> [f(<var>x</var>) − <var>x</var>] = <span class="lim"><span>lim</span><small><var>x</var>→+∞</small></span> (−<var>x</var>e<sup>−<var>x</var></sup> − 2e<sup>−<var>x</var></sup>) = 0</p></div><p>ومنه <bdi dir="ltr" class="im">(Δ): y = x</bdi> <b>مقارب مائل</b> عند <bdi dir="ltr" class="im">+∞</bdi>.</p><p><b>الوضع النسبي:</b> <bdi dir="ltr" class="im">e<sup>−<var>x</var></sup> &gt; 0</bdi>، إذن إشارة الفرق من إشارة <bdi dir="ltr" class="im">−(<var>x</var> + 2)</bdi>.</p><div class="scroll"><table class="vt" dir="ltr"><tr><th><var>x</var></th><td>−∞</td><td></td><td>−2</td><td></td><td>+∞</td></tr><tr><th>f(x) − x</th><td></td><td class="sg">+</td><td>0</td><td class="sg">−</td><td></td></tr></table></div><ul><li>على <bdi dir="ltr" class="im">]−∞ ; −2[</bdi>: <bdi dir="ltr" class="im">(Cf)</bdi> <b>فوق</b> <bdi dir="ltr" class="im">(Δ)</bdi>.</li><li><bdi dir="ltr" class="im">(Cf)</bdi> <b>يقطع</b> <bdi dir="ltr" class="im">(Δ)</bdi> في النقطة <bdi dir="ltr" class="im">(−2 ; −2)</bdi>.</li><li>على <bdi dir="ltr" class="im">]−2 ; +∞[</bdi>: <bdi dir="ltr" class="im">(Cf)</bdi> <b>تحت</b> <bdi dir="ltr" class="im">(Δ)</bdi>.</li></ul></div></details>
+<p class="warn"><b>انتبه:</b> لا تنس ذكر «عند +∞»، ولا تنس إحداثيي نقطة التقاطع.</p>
+</article><article class="q" id="f3">
+<h3><span class="num">3</span>المماس</h3>
+<p class="ask"><b>السؤال:</b> أ) اكتب معادلة المماس <bdi dir="ltr" class="im">(T)</bdi> عند النقطة ذات الفاصلة 0. &nbsp; ب) بين أن <bdi dir="ltr" class="im">(Cf)</bdi> يقبل مماسا <bdi dir="ltr" class="im">(T′)</bdi> موازيا لـ <bdi dir="ltr" class="im">(Δ)</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>المماس مستقيم يلامس المنحنى في نقطة، وميله هو العدد المشتق عندها. والتوازي يعني تساوي الميلين.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>القانون: <bdi dir="ltr" class="im">y = f′(a)(x − a) + f(a)</bdi>.</li><li>احسب f(a) و f′(a) ثم عوض.</li><li>للمماس الموازي لمستقيم ميله m: حل المعادلة f′(x) = m.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><p><b>أ)</b></p><div class="m" dir="ltr"><p>f(0) = −2 &nbsp;,&nbsp; f′(0) = 2</p><p>(T): y = 2(<var>x</var> − 0) + (−2)</p><p><mark>(T): y = 2<var>x</var> − 2</mark></p></div><p><b>ب)</b> ميل <bdi dir="ltr" class="im">(Δ)</bdi> هو 1، فنحل <bdi dir="ltr" class="im">f′(<var>x</var>) = 1</bdi>:</p><div class="m" dir="ltr"><p>1 + (<var>x</var> + 1)e<sup>−<var>x</var></sup> = 1</p><p>(<var>x</var> + 1)e<sup>−<var>x</var></sup> = 0</p><p><var>x</var> = −1</p><p>f(−1) = −1 − e</p><p><mark>(T′): y = <var>x</var> − e</mark></p></div></div></details>
+<p class="warn"><b>انتبه:</b> في القانون نعوض بـ <bdi dir="ltr" class="im">f′(a)</bdi> وليس بعبارة <bdi dir="ltr" class="im">f′(x)</bdi>.</p>
+</article><article class="q" id="f4">
+<h3><span class="num">4</span>شفعية الدالة</h3>
+<p class="ask"><b>السؤال:</b> هل الدالة <bdi dir="ltr" class="im">f</bdi> زوجية أم فردية؟</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>الزوجية: المنحنى متناظر بالنسبة إلى محور التراتيب. الفردية: متناظر بالنسبة إلى المبدأ O.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>تحقق أن مجال التعريف متناظر: إذا كان <bdi dir="ltr" class="im">x ∈ D</bdi> فإن <bdi dir="ltr" class="im">−x ∈ D</bdi>.</li><li>احسب <bdi dir="ltr" class="im">f(−x)</bdi>.</li><li>إذا كان <bdi dir="ltr" class="im">f(−x) = f(x)</bdi> فهي زوجية، وإذا كان <bdi dir="ltr" class="im">f(−x) = −f(x)</bdi> فهي فردية.</li><li>لإثبات أنها ليست كذلك يكفي مثال مضاد واحد.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><p><bdi dir="ltr" class="im">D = ℝ</bdi> متناظر بالنسبة إلى 0.</p><div class="m" dir="ltr"><p>f(1) = 1 − 3e<sup>−1</sup> ≈ −0.10</p><p>f(−1) = −1 − e ≈ −3.72</p><p>f(−1) ≠ f(1) &nbsp;,&nbsp; f(−1) ≠ −f(1)</p></div><p>إذن الدالة <b>ليست زوجية وليست فردية</b>.</p><p><b>مثال لدالة فردية</b> للمقارنة: <bdi dir="ltr" class="im">h(x) = (e<sup>x</sup> − 1) / (e<sup>x</sup> + 1)</bdi></p><div class="m" dir="ltr"><p>h(−<var>x</var>) = <span class="fr"><span>e<sup>−<var>x</var></sup> − 1</span><span>e<sup>−<var>x</var></sup> + 1</span></span> = <span class="fr"><span>1 − e<sup><var>x</var></sup></span><span>1 + e<sup><var>x</var></sup></span></span> = −h(<var>x</var>)</p></div><p class="why">ضربنا البسط والمقام في eˣ.</p></div></details>
+<p class="warn"><b>انتبه:</b> المساواة في مثال عددي واحد لا تثبت الزوجية. الإثبات يكون من أجل كل x من المجال.</p>
+</article><article class="q" id="f5">
+<h3><span class="num">5</span>بين أن f(α) = …</h3>
+<p class="ask"><b>السؤال:</b> بين أن <bdi dir="ltr" class="im">f(α) = α + 1 + <span class="fr"><span>1</span><span>α + 1</span></span></bdi> ثم أعط حصرا لـ <bdi dir="ltr" class="im">f(α)</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>السر في جملة واحدة: α يحقق g(α) = 0. نستخرج منها قيمة الأسية ونعوضها في f(α).</p></div>
+<h4>خطوات الطريقة</h4><ol><li>اكتب <bdi dir="ltr" class="im">g(α) = 0</bdi>.</li><li>استخرج <bdi dir="ltr" class="im">e<sup>α</sup></bdi>.</li><li>عوض في <bdi dir="ltr" class="im">f(α)</bdi> وبسّط.</li><li>للحصر: انطلق من حصر α خطوة بخطوة.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><div class="m" dir="ltr"><p>g(α) = 0 ⇔ e<sup>α</sup> = −(α + 1)</p><p>⇒ e<sup>−α</sup> = <span class="fr"><span>−1</span><span>α + 1</span></span></p></div><div class="m" dir="ltr"><p>f(α) = α − (α + 2)e<sup>−α</sup></p><p>f(α) = α + <span class="fr"><span>α + 2</span><span>α + 1</span></span> = α + <span class="fr"><span>(α + 1) + 1</span><span>α + 1</span></span></p><p><mark>f(α) = α + 1 + <span class="fr"><span>1</span><span>α + 1</span></span></mark></p></div><p><b>الحصر:</b></p><div class="m" dir="ltr"><p>−1.28 &lt; α &lt; −1.27</p><p>−0.28 &lt; α + 1 &lt; −0.27</p><p>−3.71 &lt; <span class="fr"><span>1</span><span>α + 1</span></span> &lt; −3.57 &nbsp; <span class="why">(1)</span></p><p><mark>−3.99 &lt; f(α) &lt; −3.84</mark></p></div><p class="why">(1) عند أخذ المقلوب لعددين من نفس الإشارة ينعكس الترتيب. ثم نجمع المتباينتين طرفا لطرف.</p></div></details>
+<p class="warn"><b>انتبه:</b> لا تعوض α بقيمة تقريبية لإثبات المساواة، فالإثبات يكون بالحروف.</p>
+</article><article class="q" id="f6">
+<h3><span class="num">6</span>رسم المنحنى (Cf)</h3>
+<p class="ask"><b>السؤال:</b> ارسم <bdi dir="ltr" class="im">(Δ)</bdi> و <bdi dir="ltr" class="im">(T)</bdi> و <bdi dir="ltr" class="im">(T′)</bdi> ثم المنحنى <bdi dir="ltr" class="im">(Cf)</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>الرسم تجميع لكل ما وجدناه: المقاربات أولا، ثم النقاط المهمة، ثم المنحنى.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>ارسم المعلم بالوحدة المطلوبة.</li><li>ارسم المقارب والمماسين.</li><li>علّم النقاط: الذروة <bdi dir="ltr" class="im">A(α ; f(α))</bdi>، <bdi dir="ltr" class="im">(0 ; −2)</bdi>، <bdi dir="ltr" class="im">(−2 ; −2)</bdi>، <bdi dir="ltr" class="im">B(−1 ; −1 − e)</bdi>.</li><li>صل بمنحنى أملس يحترم جدول التغيرات والوضعية.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><figure><svg viewBox="0 0 345.0 437.0" role="img" aria-label="التمثيل البياني للمنحنى والمستقيمات" direction="ltr"><defs><clipPath id="c1"><rect width="345.0" height="437.0"/></clipPath></defs><line class="gr" x1="23.0" y1="0" x2="23.0" y2="437.0"/><line class="gr" x1="69.0" y1="0" x2="69.0" y2="437.0"/><line class="gr" x1="115.0" y1="0" x2="115.0" y2="437.0"/><line class="gr" x1="161.0" y1="0" x2="161.0" y2="437.0"/><line class="gr" x1="207.0" y1="0" x2="207.0" y2="437.0"/><line class="gr" x1="253.0" y1="0" x2="253.0" y2="437.0"/><line class="gr" x1="299.0" y1="0" x2="299.0" y2="437.0"/><line class="gr" x1="345.0" y1="0" x2="345.0" y2="437.0"/><line class="gr" x1="0" y1="391.0" x2="345.0" y2="391.0"/><line class="gr" x1="0" y1="345.0" x2="345.0" y2="345.0"/><line class="gr" x1="0" y1="299.0" x2="345.0" y2="299.0"/><line class="gr" x1="0" y1="253.0" x2="345.0" y2="253.0"/><line class="gr" x1="0" y1="207.0" x2="345.0" y2="207.0"/><line class="gr" x1="0" y1="161.0" x2="345.0" y2="161.0"/><line class="gr" x1="0" y1="115.0" x2="345.0" y2="115.0"/><line class="gr" x1="0" y1="69.0" x2="345.0" y2="69.0"/><line class="gr" x1="0" y1="23.0" x2="345.0" y2="23.0"/><line class="ax" x1="0" y1="207.0" x2="345.0" y2="207.0"/><line class="ax" x1="161.0" y1="0" x2="161.0" y2="437.0"/><text x="23.0" y="222.0" text-anchor="middle">-3</text><text x="69.0" y="222.0" text-anchor="middle">-2</text><text x="115.0" y="222.0" text-anchor="middle">-1</text><text x="207.0" y="222.0" text-anchor="middle">1</text><text x="253.0" y="222.0" text-anchor="middle">2</text><text x="299.0" y="222.0" text-anchor="middle">3</text><text x="168.0" y="395.0">-4</text><text x="168.0" y="349.0">-3</text><text x="168.0" y="303.0">-2</text><text x="168.0" y="257.0">-1</text><text x="168.0" y="165.0">1</text><text x="168.0" y="119.0">2</text><text x="168.0" y="73.0">3</text><text x="168.0" y="27.0">4</text><text x="337.0" y="200.0" text-anchor="end">x</text><text x="153.0" y="13" text-anchor="end">y</text><g clip-path="url(#c1)"><line  class="dl" x1="0.0" y1="368.0" x2="345.0" y2="23.0"/><line  class="t0" x1="0.0" y1="621.0" x2="345.0" y2="-69.0"/><line  class="t1" x1="0.0" y1="493.0" x2="345.0" y2="148.0"/><polyline class="cf" points="38.6,-104.7 39.6,-84.1 40.5,-64.2 41.4,-45.0 42.3,-26.4 43.2,-8.5 44.2,8.9 45.1,25.6 46.0,41.8 46.9,57.4 47.8,72.5 48.8,87.0 49.7,101.0 50.6,114.6 51.5,127.6 52.4,140.2 53.4,152.3 54.3,163.9 55.2,175.2 56.1,186.0 57.0,196.3 58.0,206.3 58.9,215.9 59.8,225.2 60.7,234.0 61.6,242.5 62.6,250.7 63.5,258.5 64.4,266.0 65.3,273.2 66.2,280.1 67.2,286.7 68.1,293.0 69.0,299.0 69.9,304.7 70.8,310.2 71.8,315.4 72.7,320.4 73.6,325.2 74.5,329.7 75.4,333.9 76.4,338.0 77.3,341.8 78.2,345.5 79.1,348.9 80.0,352.1 81.0,355.2 81.9,358.0 82.8,360.7 83.7,363.3 84.6,365.6 85.6,367.8 86.5,369.8 87.4,371.7 88.3,373.5 89.2,375.1 90.2,376.5 91.1,377.9 92.0,379.1 92.9,380.2 93.8,381.1 94.8,382.0 95.7,382.7 96.6,383.3 97.5,383.8 98.4,384.3 99.4,384.6 100.3,384.8 101.2,385.0 102.1,385.0 103.0,385.0 104.0,384.8 104.9,384.7 105.8,384.4 106.7,384.0 107.6,383.6 108.6,383.1 109.5,382.6 110.4,382.0 111.3,381.3 112.2,380.6 113.2,379.8 114.1,378.9 115.0,378.0 115.9,377.1 116.8,376.1 117.8,375.1 118.7,374.0 119.6,372.9 120.5,371.7 121.4,370.5 122.4,369.2 123.3,368.0 124.2,366.6 125.1,365.3 126.0,363.9 127.0,362.5 127.9,361.1 128.8,359.6 129.7,358.1 130.6,356.6 131.6,355.1 132.5,353.5 133.4,351.9 134.3,350.3 135.2,348.7 136.2,347.1 137.1,345.4 138.0,343.8 138.9,342.1 139.8,340.4 140.8,338.7 141.7,336.9 142.6,335.2 143.5,333.4 144.4,331.7 145.4,329.9 146.3,328.1 147.2,326.4 148.1,324.6 149.0,322.8 150.0,321.0 150.9,319.1 151.8,317.3 152.7,315.5 153.6,313.7 154.6,311.9 155.5,310.0 156.4,308.2 157.3,306.4 158.2,304.5 159.2,302.7 160.1,300.8 161.0,299.0 161.9,297.2 162.8,295.3 163.8,293.5 164.7,291.6 165.6,289.8 166.5,288.0 167.4,286.1 168.4,284.3 169.3,282.5 170.2,280.7 171.1,278.8 172.0,277.0 173.0,275.2 173.9,273.4 174.8,271.6 175.7,269.8 176.6,268.0 177.6,266.2 178.5,264.4 179.4,262.6 180.3,260.8 181.2,259.0 182.2,257.3 183.1,255.5 184.0,253.8 184.9,252.0 185.8,250.2 186.8,248.5 187.7,246.8 188.6,245.0 189.5,243.3 190.4,241.6 191.4,239.9 192.3,238.2 193.2,236.5 194.1,234.8 195.0,233.1 196.0,231.4 196.9,229.7 197.8,228.1 198.7,226.4 199.6,224.8 200.6,223.1 201.5,221.5 202.4,219.8 203.3,218.2 204.2,216.6 205.2,215.0 206.1,213.4 207.0,211.8 207.9,210.2 208.8,208.6 209.8,207.0 210.7,205.4 211.6,203.9 212.5,202.3 213.4,200.8 214.4,199.2 215.3,197.7 216.2,196.1 217.1,194.6 218.0,193.1 219.0,191.6 219.9,190.1 220.8,188.6 221.7,187.1 222.6,185.6 223.6,184.1 224.5,182.6 225.4,181.2 226.3,179.7 227.2,178.3 228.2,176.8 229.1,175.4 230.0,173.9 230.9,172.5 231.8,171.1 232.8,169.7 233.7,168.2 234.6,166.8 235.5,165.4 236.4,164.0 237.4,162.7 238.3,161.3 239.2,159.9 240.1,158.5 241.0,157.2 242.0,155.8 242.9,154.4 243.8,153.1 244.7,151.8 245.6,150.4 246.6,149.1 247.5,147.8 248.4,146.4 249.3,145.1 250.2,143.8 251.2,142.5 252.1,141.2 253.0,139.9 253.9,138.6 254.8,137.3 255.8,136.0 256.7,134.8 257.6,133.5 258.5,132.2 259.4,131.0 260.4,129.7 261.3,128.5 262.2,127.2 263.1,126.0 264.0,124.7 265.0,123.5 265.9,122.3 266.8,121.0 267.7,119.8 268.6,118.6 269.6,117.4 270.5,116.2 271.4,115.0 272.3,113.8 273.2,112.6 274.2,111.4 275.1,110.2 276.0,109.0 276.9,107.8 277.8,106.6 278.8,105.5 279.7,104.3 280.6,103.1 281.5,102.0 282.4,100.8 283.4,99.6 284.3,98.5 285.2,97.3 286.1,96.2 287.0,95.0 288.0,93.9 288.9,92.8 289.8,91.6 290.7,90.5 291.6,89.4 292.6,88.2 293.5,87.1 294.4,86.0 295.3,84.9 296.2,83.8 297.2,82.7 298.1,81.6 299.0,80.5 299.9,79.3 300.8,78.3 301.8,77.2 302.7,76.1 303.6,75.0 304.5,73.9 305.4,72.8 306.4,71.7 307.3,70.6 308.2,69.6 309.1,68.5 310.0,67.4 311.0,66.3 311.9,65.3 312.8,64.2 313.7,63.1 314.6,62.1 315.6,61.0 316.5,59.9 317.4,58.9 318.3,57.8 319.2,56.8 320.2,55.7 321.1,54.7 322.0,53.6 322.9,52.6 323.8,51.6 324.8,50.5 325.7,49.5 326.6,48.4 327.5,47.4 328.4,46.4 329.4,45.3 330.3,44.3 331.2,43.3 332.1,42.3 333.0,41.2 334.0,40.2 334.9,39.2 335.8,38.2 336.7,37.2 337.6,36.1 338.6,35.1 339.5,34.1 340.4,33.1 341.3,32.1 342.2,31.1 343.2,30.1 344.1,29.1 345.0,28.1"/><circle class="dot" cx="102.2" cy="385.0" r="4"/><text class="lb" x="93.2" y="400.0" text-anchor="end">A</text><circle class="dot" cx="161.0" cy="299.0" r="4"/><text class="lb" x="161.0" y="299.0" text-anchor="start"></text><circle class="dot" cx="115.0" cy="378.0" r="4"/><text class="lb" x="125.0" y="390.0" text-anchor="start">B</text><circle class="dot" cx="69.0" cy="299.0" r="4"/><text class="lb" x="69.0" y="299.0" text-anchor="start"></text><text class="lb c-cf" x="33.0" y="41.4">(Cf)</text><text class="lb c-dl" x="324.3" y="25.29999999999999" text-anchor="end">(Δ)</text><text class="lb c-t0" x="278.3" y="27.600000000000005" text-anchor="end">(T)</text><text class="lb c-t1" x="340.40000000000003" y="177.1" text-anchor="end">(T′)</text></g></svg><figcaption><span class="k c-cf">(Cf)</span><span class="k c-dl">(Δ): y = x</span><span class="k c-t0">(T): y = 2x − 2</span><span class="k c-t1">(T′): y = x − e</span></figcaption></figure><p>القيم المساعدة: <bdi dir="ltr" class="im">α ≈ -1.28</bdi>، <bdi dir="ltr" class="im">f(α) ≈ -3.87</bdi>. المنحنى يقطع محور الفواصل مرتين: بين <bdi dir="ltr" class="im">−2.3</bdi> و <bdi dir="ltr" class="im">−2.2</bdi>، وبين <bdi dir="ltr" class="im">1</bdi> و <bdi dir="ltr" class="im">1.1</bdi>.</p></div></details>
+<p class="warn"><b>انتبه:</b> عند A يكون المماس أفقيا، فلا ترسم رأسا حادا. وعند +∞ يقترب المنحنى من (Δ) من الأسفل.</p>
+</article>
+<h2>3) التكامل أو المناقشة</h2>
+<article class="q" id="i1">
+<h3><span class="num">أ</span>التكامل وحساب المساحة</h3>
+<p class="ask"><b>السؤال:</b> احسب مساحة الحيز المحدد بـ <bdi dir="ltr" class="im">(Cf)</bdi> و <bdi dir="ltr" class="im">(Δ)</bdi> والمستقيمين <bdi dir="ltr" class="im">x = 0</bdi> و <bdi dir="ltr" class="im">x = 1</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>المساحة بين منحنيين هي تكامل (الأعلى ناقص الأسفل). على [0 ; 1] المستقيم (Δ) هو الأعلى.</p></div>
+<h4>خطوات الطريقة</h4><ol><li>حدد من الأعلى باستعمال الوضع النسبي.</li><li>اكتب التكامل.</li><li>جداء كثير حدود في أسية: استعمل المكاملة بالتجزئة <bdi dir="ltr" class="im">∫u v′ = [u v] − ∫u′ v</bdi>.</li><li>أضف وحدة المساحة.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><figure><svg viewBox="0 0 345.0 437.0" role="img" aria-label="المساحة المحصورة بين المنحنى والمقارب" direction="ltr"><defs><clipPath id="c2"><rect width="345.0" height="437.0"/></clipPath></defs><line class="gr" x1="23.0" y1="0" x2="23.0" y2="437.0"/><line class="gr" x1="69.0" y1="0" x2="69.0" y2="437.0"/><line class="gr" x1="115.0" y1="0" x2="115.0" y2="437.0"/><line class="gr" x1="161.0" y1="0" x2="161.0" y2="437.0"/><line class="gr" x1="207.0" y1="0" x2="207.0" y2="437.0"/><line class="gr" x1="253.0" y1="0" x2="253.0" y2="437.0"/><line class="gr" x1="299.0" y1="0" x2="299.0" y2="437.0"/><line class="gr" x1="345.0" y1="0" x2="345.0" y2="437.0"/><line class="gr" x1="0" y1="391.0" x2="345.0" y2="391.0"/><line class="gr" x1="0" y1="345.0" x2="345.0" y2="345.0"/><line class="gr" x1="0" y1="299.0" x2="345.0" y2="299.0"/><line class="gr" x1="0" y1="253.0" x2="345.0" y2="253.0"/><line class="gr" x1="0" y1="207.0" x2="345.0" y2="207.0"/><line class="gr" x1="0" y1="161.0" x2="345.0" y2="161.0"/><line class="gr" x1="0" y1="115.0" x2="345.0" y2="115.0"/><line class="gr" x1="0" y1="69.0" x2="345.0" y2="69.0"/><line class="gr" x1="0" y1="23.0" x2="345.0" y2="23.0"/><line class="ax" x1="0" y1="207.0" x2="345.0" y2="207.0"/><line class="ax" x1="161.0" y1="0" x2="161.0" y2="437.0"/><text x="23.0" y="222.0" text-anchor="middle">-3</text><text x="69.0" y="222.0" text-anchor="middle">-2</text><text x="115.0" y="222.0" text-anchor="middle">-1</text><text x="207.0" y="222.0" text-anchor="middle">1</text><text x="253.0" y="222.0" text-anchor="middle">2</text><text x="299.0" y="222.0" text-anchor="middle">3</text><text x="168.0" y="395.0">-4</text><text x="168.0" y="349.0">-3</text><text x="168.0" y="303.0">-2</text><text x="168.0" y="257.0">-1</text><text x="168.0" y="165.0">1</text><text x="168.0" y="119.0">2</text><text x="168.0" y="73.0">3</text><text x="168.0" y="27.0">4</text><text x="337.0" y="200.0" text-anchor="end">x</text><text x="153.0" y="13" text-anchor="end">y</text><g clip-path="url(#c2)"><polygon class="area" points="161.0,207.0 161.9,206.1 162.8,205.2 163.8,204.2 164.7,203.3 165.6,202.4 166.5,201.5 167.4,200.6 168.4,199.6 169.3,198.7 170.2,197.8 171.1,196.9 172.0,196.0 173.0,195.0 173.9,194.1 174.8,193.2 175.7,192.3 176.6,191.4 177.6,190.4 178.5,189.5 179.4,188.6 180.3,187.7 181.2,186.8 182.2,185.8 183.1,184.9 184.0,184.0 184.9,183.1 185.8,182.2 186.8,181.2 187.7,180.3 188.6,179.4 189.5,178.5 190.4,177.6 191.4,176.6 192.3,175.7 193.2,174.8 194.1,173.9 195.0,173.0 196.0,172.0 196.9,171.1 197.8,170.2 198.7,169.3 199.6,168.4 200.6,167.4 201.5,166.5 202.4,165.6 203.3,164.7 204.2,163.8 205.2,162.8 206.1,161.9 207.0,161.0 207.0,211.8 206.1,213.4 205.2,215.0 204.2,216.6 203.3,218.2 202.4,219.8 201.5,221.5 200.6,223.1 199.6,224.8 198.7,226.4 197.8,228.1 196.9,229.7 196.0,231.4 195.0,233.1 194.1,234.8 193.2,236.5 192.3,238.2 191.4,239.9 190.4,241.6 189.5,243.3 188.6,245.0 187.7,246.8 186.8,248.5 185.8,250.2 184.9,252.0 184.0,253.8 183.1,255.5 182.2,257.3 181.2,259.0 180.3,260.8 179.4,262.6 178.5,264.4 177.6,266.2 176.6,268.0 175.7,269.8 174.8,271.6 173.9,273.4 173.0,275.2 172.0,277.0 171.1,278.8 170.2,280.7 169.3,282.5 168.4,284.3 167.4,286.1 166.5,288.0 165.6,289.8 164.7,291.6 163.8,293.5 162.8,295.3 161.9,297.2 161.0,299.0"/><line  class="dl" x1="0.0" y1="368.0" x2="345.0" y2="23.0"/><polyline class="cf" points="38.6,-104.7 39.6,-84.1 40.5,-64.2 41.4,-45.0 42.3,-26.4 43.2,-8.5 44.2,8.9 45.1,25.6 46.0,41.8 46.9,57.4 47.8,72.5 48.8,87.0 49.7,101.0 50.6,114.6 51.5,127.6 52.4,140.2 53.4,152.3 54.3,163.9 55.2,175.2 56.1,186.0 57.0,196.3 58.0,206.3 58.9,215.9 59.8,225.2 60.7,234.0 61.6,242.5 62.6,250.7 63.5,258.5 64.4,266.0 65.3,273.2 66.2,280.1 67.2,286.7 68.1,293.0 69.0,299.0 69.9,304.7 70.8,310.2 71.8,315.4 72.7,320.4 73.6,325.2 74.5,329.7 75.4,333.9 76.4,338.0 77.3,341.8 78.2,345.5 79.1,348.9 80.0,352.1 81.0,355.2 81.9,358.0 82.8,360.7 83.7,363.3 84.6,365.6 85.6,367.8 86.5,369.8 87.4,371.7 88.3,373.5 89.2,375.1 90.2,376.5 91.1,377.9 92.0,379.1 92.9,380.2 93.8,381.1 94.8,382.0 95.7,382.7 96.6,383.3 97.5,383.8 98.4,384.3 99.4,384.6 100.3,384.8 101.2,385.0 102.1,385.0 103.0,385.0 104.0,384.8 104.9,384.7 105.8,384.4 106.7,384.0 107.6,383.6 108.6,383.1 109.5,382.6 110.4,382.0 111.3,381.3 112.2,380.6 113.2,379.8 114.1,378.9 115.0,378.0 115.9,377.1 116.8,376.1 117.8,375.1 118.7,374.0 119.6,372.9 120.5,371.7 121.4,370.5 122.4,369.2 123.3,368.0 124.2,366.6 125.1,365.3 126.0,363.9 127.0,362.5 127.9,361.1 128.8,359.6 129.7,358.1 130.6,356.6 131.6,355.1 132.5,353.5 133.4,351.9 134.3,350.3 135.2,348.7 136.2,347.1 137.1,345.4 138.0,343.8 138.9,342.1 139.8,340.4 140.8,338.7 141.7,336.9 142.6,335.2 143.5,333.4 144.4,331.7 145.4,329.9 146.3,328.1 147.2,326.4 148.1,324.6 149.0,322.8 150.0,321.0 150.9,319.1 151.8,317.3 152.7,315.5 153.6,313.7 154.6,311.9 155.5,310.0 156.4,308.2 157.3,306.4 158.2,304.5 159.2,302.7 160.1,300.8 161.0,299.0 161.9,297.2 162.8,295.3 163.8,293.5 164.7,291.6 165.6,289.8 166.5,288.0 167.4,286.1 168.4,284.3 169.3,282.5 170.2,280.7 171.1,278.8 172.0,277.0 173.0,275.2 173.9,273.4 174.8,271.6 175.7,269.8 176.6,268.0 177.6,266.2 178.5,264.4 179.4,262.6 180.3,260.8 181.2,259.0 182.2,257.3 183.1,255.5 184.0,253.8 184.9,252.0 185.8,250.2 186.8,248.5 187.7,246.8 188.6,245.0 189.5,243.3 190.4,241.6 191.4,239.9 192.3,238.2 193.2,236.5 194.1,234.8 195.0,233.1 196.0,231.4 196.9,229.7 197.8,228.1 198.7,226.4 199.6,224.8 200.6,223.1 201.5,221.5 202.4,219.8 203.3,218.2 204.2,216.6 205.2,215.0 206.1,213.4 207.0,211.8 207.9,210.2 208.8,208.6 209.8,207.0 210.7,205.4 211.6,203.9 212.5,202.3 213.4,200.8 214.4,199.2 215.3,197.7 216.2,196.1 217.1,194.6 218.0,193.1 219.0,191.6 219.9,190.1 220.8,188.6 221.7,187.1 222.6,185.6 223.6,184.1 224.5,182.6 225.4,181.2 226.3,179.7 227.2,178.3 228.2,176.8 229.1,175.4 230.0,173.9 230.9,172.5 231.8,171.1 232.8,169.7 233.7,168.2 234.6,166.8 235.5,165.4 236.4,164.0 237.4,162.7 238.3,161.3 239.2,159.9 240.1,158.5 241.0,157.2 242.0,155.8 242.9,154.4 243.8,153.1 244.7,151.8 245.6,150.4 246.6,149.1 247.5,147.8 248.4,146.4 249.3,145.1 250.2,143.8 251.2,142.5 252.1,141.2 253.0,139.9 253.9,138.6 254.8,137.3 255.8,136.0 256.7,134.8 257.6,133.5 258.5,132.2 259.4,131.0 260.4,129.7 261.3,128.5 262.2,127.2 263.1,126.0 264.0,124.7 265.0,123.5 265.9,122.3 266.8,121.0 267.7,119.8 268.6,118.6 269.6,117.4 270.5,116.2 271.4,115.0 272.3,113.8 273.2,112.6 274.2,111.4 275.1,110.2 276.0,109.0 276.9,107.8 277.8,106.6 278.8,105.5 279.7,104.3 280.6,103.1 281.5,102.0 282.4,100.8 283.4,99.6 284.3,98.5 285.2,97.3 286.1,96.2 287.0,95.0 288.0,93.9 288.9,92.8 289.8,91.6 290.7,90.5 291.6,89.4 292.6,88.2 293.5,87.1 294.4,86.0 295.3,84.9 296.2,83.8 297.2,82.7 298.1,81.6 299.0,80.5 299.9,79.3 300.8,78.3 301.8,77.2 302.7,76.1 303.6,75.0 304.5,73.9 305.4,72.8 306.4,71.7 307.3,70.6 308.2,69.6 309.1,68.5 310.0,67.4 311.0,66.3 311.9,65.3 312.8,64.2 313.7,63.1 314.6,62.1 315.6,61.0 316.5,59.9 317.4,58.9 318.3,57.8 319.2,56.8 320.2,55.7 321.1,54.7 322.0,53.6 322.9,52.6 323.8,51.6 324.8,50.5 325.7,49.5 326.6,48.4 327.5,47.4 328.4,46.4 329.4,45.3 330.3,44.3 331.2,43.3 332.1,42.3 333.0,41.2 334.0,40.2 334.9,39.2 335.8,38.2 336.7,37.2 337.6,36.1 338.6,35.1 339.5,34.1 340.4,33.1 341.3,32.1 342.2,31.1 343.2,30.1 344.1,29.1 345.0,28.1"/><line class="gd" x1="207.0" y1="161.0" x2="207.0" y2="211.767362881659"/></g></svg></figure><div class="m" dir="ltr"><p>A = ∫<sub>0</sub><sup>1</sup> [<var>x</var> − f(<var>x</var>)] d<var>x</var> = ∫<sub>0</sub><sup>1</sup> (<var>x</var> + 2)e<sup>−<var>x</var></sup> d<var>x</var></p></div><p>نضع:</p><div class="m" dir="ltr"><p>u(<var>x</var>) = <var>x</var> + 2 &nbsp;,&nbsp; u′(<var>x</var>) = 1</p><p>v′(<var>x</var>) = e<sup>−<var>x</var></sup> &nbsp;,&nbsp; v(<var>x</var>) = −e<sup>−<var>x</var></sup></p></div><div class="m" dir="ltr"><p>A = [−(<var>x</var> + 2)e<sup>−<var>x</var></sup>]<sub>0</sub><sup>1</sup> + ∫<sub>0</sub><sup>1</sup> e<sup>−<var>x</var></sup> d<var>x</var></p><p>A = [−(<var>x</var> + 3)e<sup>−<var>x</var></sup>]<sub>0</sub><sup>1</sup></p><p><mark>A = 3 − 4e<sup>−1</sup> ≈ 1.53 u.a</mark></p></div></div></details>
+<p class="warn"><b>انتبه:</b> المساحة موجبة دائما. إذا وجدت نتيجة سالبة فقد عكست الأعلى والأسفل. وإذا كانت وحدة المعلم 2cm مثلا فإن u.a = 4cm².</p>
+</article><article class="q" id="i2">
+<h3><span class="num">ب</span>المناقشة البيانية</h3>
+<p class="ask"><b>السؤال:</b> ناقش بيانيا، حسب قيم الوسيط الحقيقي <bdi dir="ltr" class="im">m</bdi>، عدد حلول المعادلتين <bdi dir="ltr" class="im">f(<var>x</var>) = m</bdi> و <bdi dir="ltr" class="im">f(<var>x</var>) = <var>x</var> + m</bdi>.</p>
+<div class="idea"><h4>الفكرة ببساطة</h4><p>حلول المعادلة هي فواصل نقاط تقاطع (Cf) مع مستقيم متحرك. حرّك المستقيم وعُدّ نقاط التقاطع.</p></div>
+<h4>خطوات الطريقة</h4><ol><li><bdi dir="ltr" class="im">y = m</bdi>: مستقيم أفقي (مناقشة أفقية).</li><li><bdi dir="ltr" class="im">y = x + m</bdi>: مستقيم يوازي (Δ) (مناقشة مائلة).</li><li>القيم الحدية هي: الذروات، المقاربات، المماسات الموازية.</li><li>ناقش كل مجال وكل قيمة حدية.</li></ol>
+<details class="sol" open><summary>الحل المفصل</summary><div><div class="lab"><div class="modes" role="group" aria-label="نوع المناقشة"><button type="button" id="mh" aria-pressed="true">أفقية: y = m</button><button type="button" id="mo" aria-pressed="false">مائلة: y = x + m</button></div>
+<figure><svg viewBox="0 0 345.0 437.0" role="img" aria-label="المناقشة البيانية" direction="ltr"><defs><clipPath id="c3"><rect width="345.0" height="437.0"/></clipPath></defs><line class="gr" x1="23.0" y1="0" x2="23.0" y2="437.0"/><line class="gr" x1="69.0" y1="0" x2="69.0" y2="437.0"/><line class="gr" x1="115.0" y1="0" x2="115.0" y2="437.0"/><line class="gr" x1="161.0" y1="0" x2="161.0" y2="437.0"/><line class="gr" x1="207.0" y1="0" x2="207.0" y2="437.0"/><line class="gr" x1="253.0" y1="0" x2="253.0" y2="437.0"/><line class="gr" x1="299.0" y1="0" x2="299.0" y2="437.0"/><line class="gr" x1="345.0" y1="0" x2="345.0" y2="437.0"/><line class="gr" x1="0" y1="391.0" x2="345.0" y2="391.0"/><line class="gr" x1="0" y1="345.0" x2="345.0" y2="345.0"/><line class="gr" x1="0" y1="299.0" x2="345.0" y2="299.0"/><line class="gr" x1="0" y1="253.0" x2="345.0" y2="253.0"/><line class="gr" x1="0" y1="207.0" x2="345.0" y2="207.0"/><line class="gr" x1="0" y1="161.0" x2="345.0" y2="161.0"/><line class="gr" x1="0" y1="115.0" x2="345.0" y2="115.0"/><line class="gr" x1="0" y1="69.0" x2="345.0" y2="69.0"/><line class="gr" x1="0" y1="23.0" x2="345.0" y2="23.0"/><line class="ax" x1="0" y1="207.0" x2="345.0" y2="207.0"/><line class="ax" x1="161.0" y1="0" x2="161.0" y2="437.0"/><text x="23.0" y="222.0" text-anchor="middle">-3</text><text x="69.0" y="222.0" text-anchor="middle">-2</text><text x="115.0" y="222.0" text-anchor="middle">-1</text><text x="207.0" y="222.0" text-anchor="middle">1</text><text x="253.0" y="222.0" text-anchor="middle">2</text><text x="299.0" y="222.0" text-anchor="middle">3</text><text x="168.0" y="395.0">-4</text><text x="168.0" y="349.0">-3</text><text x="168.0" y="303.0">-2</text><text x="168.0" y="257.0">-1</text><text x="168.0" y="165.0">1</text><text x="168.0" y="119.0">2</text><text x="168.0" y="73.0">3</text><text x="168.0" y="27.0">4</text><text x="337.0" y="200.0" text-anchor="end">x</text><text x="153.0" y="13" text-anchor="end">y</text><g clip-path="url(#c3)"><line  class="dl" x1="0.0" y1="368.0" x2="345.0" y2="23.0"/><polyline class="cf" points="38.6,-104.7 39.6,-84.1 40.5,-64.2 41.4,-45.0 42.3,-26.4 43.2,-8.5 44.2,8.9 45.1,25.6 46.0,41.8 46.9,57.4 47.8,72.5 48.8,87.0 49.7,101.0 50.6,114.6 51.5,127.6 52.4,140.2 53.4,152.3 54.3,163.9 55.2,175.2 56.1,186.0 57.0,196.3 58.0,206.3 58.9,215.9 59.8,225.2 60.7,234.0 61.6,242.5 62.6,250.7 63.5,258.5 64.4,266.0 65.3,273.2 66.2,280.1 67.2,286.7 68.1,293.0 69.0,299.0 69.9,304.7 70.8,310.2 71.8,315.4 72.7,320.4 73.6,325.2 74.5,329.7 75.4,333.9 76.4,338.0 77.3,341.8 78.2,345.5 79.1,348.9 80.0,352.1 81.0,355.2 81.9,358.0 82.8,360.7 83.7,363.3 84.6,365.6 85.6,367.8 86.5,369.8 87.4,371.7 88.3,373.5 89.2,375.1 90.2,376.5 91.1,377.9 92.0,379.1 92.9,380.2 93.8,381.1 94.8,382.0 95.7,382.7 96.6,383.3 97.5,383.8 98.4,384.3 99.4,384.6 100.3,384.8 101.2,385.0 102.1,385.0 103.0,385.0 104.0,384.8 104.9,384.7 105.8,384.4 106.7,384.0 107.6,383.6 108.6,383.1 109.5,382.6 110.4,382.0 111.3,381.3 112.2,380.6 113.2,379.8 114.1,378.9 115.0,378.0 115.9,377.1 116.8,376.1 117.8,375.1 118.7,374.0 119.6,372.9 120.5,371.7 121.4,370.5 122.4,369.2 123.3,368.0 124.2,366.6 125.1,365.3 126.0,363.9 127.0,362.5 127.9,361.1 128.8,359.6 129.7,358.1 130.6,356.6 131.6,355.1 132.5,353.5 133.4,351.9 134.3,350.3 135.2,348.7 136.2,347.1 137.1,345.4 138.0,343.8 138.9,342.1 139.8,340.4 140.8,338.7 141.7,336.9 142.6,335.2 143.5,333.4 144.4,331.7 145.4,329.9 146.3,328.1 147.2,326.4 148.1,324.6 149.0,322.8 150.0,321.0 150.9,319.1 151.8,317.3 152.7,315.5 153.6,313.7 154.6,311.9 155.5,310.0 156.4,308.2 157.3,306.4 158.2,304.5 159.2,302.7 160.1,300.8 161.0,299.0 161.9,297.2 162.8,295.3 163.8,293.5 164.7,291.6 165.6,289.8 166.5,288.0 167.4,286.1 168.4,284.3 169.3,282.5 170.2,280.7 171.1,278.8 172.0,277.0 173.0,275.2 173.9,273.4 174.8,271.6 175.7,269.8 176.6,268.0 177.6,266.2 178.5,264.4 179.4,262.6 180.3,260.8 181.2,259.0 182.2,257.3 183.1,255.5 184.0,253.8 184.9,252.0 185.8,250.2 186.8,248.5 187.7,246.8 188.6,245.0 189.5,243.3 190.4,241.6 191.4,239.9 192.3,238.2 193.2,236.5 194.1,234.8 195.0,233.1 196.0,231.4 196.9,229.7 197.8,228.1 198.7,226.4 199.6,224.8 200.6,223.1 201.5,221.5 202.4,219.8 203.3,218.2 204.2,216.6 205.2,215.0 206.1,213.4 207.0,211.8 207.9,210.2 208.8,208.6 209.8,207.0 210.7,205.4 211.6,203.9 212.5,202.3 213.4,200.8 214.4,199.2 215.3,197.7 216.2,196.1 217.1,194.6 218.0,193.1 219.0,191.6 219.9,190.1 220.8,188.6 221.7,187.1 222.6,185.6 223.6,184.1 224.5,182.6 225.4,181.2 226.3,179.7 227.2,178.3 228.2,176.8 229.1,175.4 230.0,173.9 230.9,172.5 231.8,171.1 232.8,169.7 233.7,168.2 234.6,166.8 235.5,165.4 236.4,164.0 237.4,162.7 238.3,161.3 239.2,159.9 240.1,158.5 241.0,157.2 242.0,155.8 242.9,154.4 243.8,153.1 244.7,151.8 245.6,150.4 246.6,149.1 247.5,147.8 248.4,146.4 249.3,145.1 250.2,143.8 251.2,142.5 252.1,141.2 253.0,139.9 253.9,138.6 254.8,137.3 255.8,136.0 256.7,134.8 257.6,133.5 258.5,132.2 259.4,131.0 260.4,129.7 261.3,128.5 262.2,127.2 263.1,126.0 264.0,124.7 265.0,123.5 265.9,122.3 266.8,121.0 267.7,119.8 268.6,118.6 269.6,117.4 270.5,116.2 271.4,115.0 272.3,113.8 273.2,112.6 274.2,111.4 275.1,110.2 276.0,109.0 276.9,107.8 277.8,106.6 278.8,105.5 279.7,104.3 280.6,103.1 281.5,102.0 282.4,100.8 283.4,99.6 284.3,98.5 285.2,97.3 286.1,96.2 287.0,95.0 288.0,93.9 288.9,92.8 289.8,91.6 290.7,90.5 291.6,89.4 292.6,88.2 293.5,87.1 294.4,86.0 295.3,84.9 296.2,83.8 297.2,82.7 298.1,81.6 299.0,80.5 299.9,79.3 300.8,78.3 301.8,77.2 302.7,76.1 303.6,75.0 304.5,73.9 305.4,72.8 306.4,71.7 307.3,70.6 308.2,69.6 309.1,68.5 310.0,67.4 311.0,66.3 311.9,65.3 312.8,64.2 313.7,63.1 314.6,62.1 315.6,61.0 316.5,59.9 317.4,58.9 318.3,57.8 319.2,56.8 320.2,55.7 321.1,54.7 322.0,53.6 322.9,52.6 323.8,51.6 324.8,50.5 325.7,49.5 326.6,48.4 327.5,47.4 328.4,46.4 329.4,45.3 330.3,44.3 331.2,43.3 332.1,42.3 333.0,41.2 334.0,40.2 334.9,39.2 335.8,38.2 336.7,37.2 337.6,36.1 338.6,35.1 339.5,34.1 340.4,33.1 341.3,32.1 342.2,31.1 343.2,30.1 344.1,29.1 345.0,28.1"/><line id="ml" class="mline" x1="0.0" y1="253.0" x2="345.0" y2="253.0"/></g></svg></figure>
+<label for="mr">حرّك قيمة m: <output id="mv" dir="ltr"></output></label>
+<input type="range" id="mr" min="-5" max="3" step="0.1" value="-1" dir="ltr">
+<div class="modes" id="special"></div>
+<p id="res" aria-live="polite"></p></div><p><b>المعادلة <bdi dir="ltr" class="im">f(<var>x</var>) = m</bdi></b></p><div class="scroll"><table class="dt"><tr><th>قيم m</th><th>عدد الحلول وإشارتها</th></tr><tr><td><bdi dir="ltr" class="im">m &lt; f(α)</bdi></td><td>لا توجد حلول</td></tr><tr><td><bdi dir="ltr" class="im">m = f(α)</bdi></td><td>حل مضاعف هو α</td></tr><tr><td><bdi dir="ltr" class="im">f(α) &lt; m &lt; −2</bdi></td><td>حلان سالبان</td></tr><tr><td><bdi dir="ltr" class="im">m = −2</bdi></td><td>حل معدوم وحل سالب</td></tr><tr><td><bdi dir="ltr" class="im">m &gt; −2</bdi></td><td>حلان مختلفان في الإشارة</td></tr></table></div><p><b>المعادلة <bdi dir="ltr" class="im">f(<var>x</var>) = <var>x</var> + m</bdi></b></p><div class="scroll"><table class="dt"><tr><th>قيم m</th><th>عدد الحلول</th></tr><tr><td><bdi dir="ltr" class="im">m &lt; −e</bdi></td><td>لا توجد حلول</td></tr><tr><td><bdi dir="ltr" class="im">m = −e</bdi></td><td>حل مضاعف هو <bdi dir="ltr">−1</bdi></td></tr><tr><td><bdi dir="ltr" class="im">−e &lt; m &lt; 0</bdi></td><td>حلان</td></tr><tr><td><bdi dir="ltr" class="im">m ≥ 0</bdi></td><td>حل وحيد</td></tr></table></div></div></details>
+<p class="warn"><b>انتبه:</b> ادرس القيم الحدية وحدها، فكثير من النقاط تضيع بنسيانها.</p>
+</article>
+<h2>مراجعة سريعة قبل الامتحان</h2>
+<div class="scroll"><table class="dt">
+<tr><th>إذا طلب منك</th><th>فافعل</th></tr>
+<tr><td>دراسة التغيرات</td><td>نهايات، مشتقة، إشارتها، جدول</td></tr>
+<tr><td>حل وحيد α</td><td>استمرار + رتابة + تغير الإشارة</td></tr>
+<tr><td>مقارب مائل</td><td><bdi dir="ltr">lim [f(x) − (ax + b)] = 0</bdi></td></tr>
+<tr><td>الوضع النسبي</td><td>إشارة الفرق <bdi dir="ltr">f(x) − y</bdi></td></tr>
+<tr><td>المماس</td><td><bdi dir="ltr">y = f′(a)(x − a) + f(a)</bdi></td></tr>
+<tr><td>الشفعية</td><td>مقارنة <bdi dir="ltr">f(−x)</bdi> مع <bdi dir="ltr">f(x)</bdi></td></tr>
+<tr><td>f(α)</td><td>استعمال <bdi dir="ltr">g(α) = 0</bdi></td></tr>
+<tr><td>المساحة</td><td>تكامل (الأعلى − الأسفل)</td></tr>
+<tr><td>المناقشة</td><td>عد نقاط التقاطع</td></tr>
+</table></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var AL=-1.278464542761074,FA=-3.869586019429696,U=46,X0=-3.5,X1=4,Y1=4.5;
+var train=$('train');
+train.addEventListener('click',function(){
+ var on=train.getAttribute('aria-pressed')!=='true';
+ train.setAttribute('aria-pressed',on);
+ train.textContent=on?'أظهر كل الحلول':'وضع التدرب: أخفِ الحلول';
+ document.querySelectorAll('details.sol').forEach(function(d){d.open=!on});
+});
+var mode='h',m=-1;
+var sp={h:[['f(α)',FA],['−2',-2]],o:[['−e',-Math.E],['0',0]]};
+function near(a,b){return Math.abs(a-b)<1e-6}
+function result(){
+ if(mode==='h'){
+  if(near(m,FA))return 'حل مضاعف هو α';
+  if(m<FA)return 'لا توجد حلول';
+  if(near(m,-2))return 'حلان: أحدهما معدوم والآخر سالب';
+  return m<-2?'حلان سالبان':'حلان مختلفان في الإشارة';
+ }
+ if(near(m,-Math.E))return 'حل مضاعف هو \u2066−1\u2069';
+ if(m<-Math.E)return 'لا توجد حلول';
+ if(m<-1e-6)return 'حلان';
+ return 'حل وحيد';
+}
+function draw(){
+ var k=mode==='h'?0:1,l=$('ml'),y=function(v){return (Y1-(k*v+m))*U};
+ l.setAttribute('y1',y(X0));l.setAttribute('y2',y(X1));
+ $('mv').textContent='m = '+(near(m,FA)?'f(α) ≈ '+m.toFixed(2):near(m,-Math.E)?'−e ≈ '+m.toFixed(2):m.toFixed(1));
+ $('res').textContent=result();
+}
+function setMode(v){
+ mode=v;$('mh').setAttribute('aria-pressed',v==='h');$('mo').setAttribute('aria-pressed',v==='o');
+ var box=$('special');box.textContent='';
+ sp[v].forEach(function(s){var b=document.createElement('button');b.type='button';b.dir='ltr';b.textContent='m = '+s[0];
+  b.addEventListener('click',function(){m=s[1];$('mr').value=m;draw()});box.appendChild(b)});
+ draw();
+}
+$('mh').addEventListener('click',function(){setMode('h')});
+$('mo').addEventListener('click',function(){setMode('o')});
+$('mr').addEventListener('input',function(){m=Math.round(parseFloat(this.value)*10)/10;draw()});
+m=Math.round(parseFloat($('mr').value)*10)/10;
+setMode('h');
+})();
+</script>
+
+<script>
+(function(){
+var s=document.getElementById('offline');
+if(!('serviceWorker' in navigator)){s.textContent='هذا المتصفح لا يدعم العمل دون إنترنت';return}
+navigator.serviceWorker.register('sw.js').catch(function(){s.textContent='تعذر التجهيز. اتصل بالإنترنت وأعد فتح الصفحة'});
+navigator.serviceWorker.ready.then(function(){s.textContent='✓ جاهز للعمل دون إنترنت'});
+})();
+</script>
+</body>
+</html>
